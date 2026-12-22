@@ -1,0 +1,123 @@
+# Dots × Codex Facilitator
+
+[日本語](README.md) · English
+
+**Codex says it's done. Did it answer the question?**
+
+You asked whether your importer supports CSV files with and without a UTF-8 BOM. Codex generated both fixtures and stopped. Your dot checks the original request and follows up in the same thread.
+
+> $facilitate Both files are ready. Run each through the local importer and compare the first column and the import result. Leave the implementation and production data untouched.
+
+This repository pairs a [Codex skill](skills/facilitate/SKILL.md) that works through milestones with [custom instructions](#dots-instructions) for a ChatGPT dot that can follow up when the work stops early. While Codex is working, the dot stays quiet.
+
+## Quick start
+
+### 1. Install the skill
+
+Send this in Codex.
+
+```text
+$skill-installer https://github.com/H4M4CHi-ttr/dots-codex-facilitator/tree/main/skills/facilitate
+```
+
+Alternatively, run the following [Skills CLI](https://github.com/vercel-labs/skills) command at your project root and select Codex as the target. Use just one installation method.
+
+```sh
+npx skills add H4M4CHi-ttr/dots-codex-facilitator --skill facilitate
+```
+
+Check that you can select `$facilitate`. Restart Codex if the skill doesn't appear. [Official skills guide](https://learn.chatgpt.com/docs/build-skills)
+
+### 2. Configure your dot
+
+Copy the [instructions below](#dots-instructions) into your dot's custom instructions. On mobile, look under Customize → Behavior and choose your dot. If there is no editor, ask your dot to save the block as ongoing instructions and verify what it saved.
+
+This example uses an existing local Codex chat on a [computer connected to your dot](https://learn.chatgpt.com/docs/dots/computers-and-apps). Keep the computer online with the ChatGPT app open. You can also use the skill alone. It cannot restart an idle thread by itself.
+
+### 3. Give Codex a finish line
+
+Start with something small you can verify. In a project with a CSV importer, try this.
+
+```text
+$facilitate
+Determine whether this project's CSV importer accepts UTF-8 with and without a BOM.
+Use identical data in both formats. Run the actual importer and compare the first column and the import results.
+Use local temporary files only. Do not modify the implementation or touch production.
+```
+
+### 4. Give your dot the chat link
+
+Copy the Codex chat deep link using `Ctrl+Alt+L` on Windows or `⌘+⌥+L` on macOS ([shortcuts](https://learn.chatgpt.com/docs/reference/commands)). Replace the first line with your link and send both lines to your dot.
+
+```text
+codex://threads/<thread-id>
+Facilitate this
+```
+
+For a short trial, add “for 15 minutes”. For a deadline, include the time zone. Check the target, saved interval and first run before leaving it unattended.
+
+| Setting | Default |
+| --- | --- |
+| Duration | Up to 8 hours. Finish early when the assignment is complete. |
+| Interval | Request 5 minutes. Adjust to the available schedule. |
+| Follow-ups | Only for useful next steps. No separate total cap. At most one per finished turn. |
+| Stop | “Stop facilitating this thread.” Stop active Codex work separately if needed. |
+
+Five minutes is a requested interval. Actual timing and access to history, run state and follow-ups depend on your setup. Check the schedule and run history in Scheduled. [Dot tasks](https://learn.chatgpt.com/docs/dots/tasks-and-memory) · [Custom instructions and stopping work](https://learn.chatgpt.com/docs/dots/controls)
+
+<a id="dots-instructions"></a>
+
+## Custom instructions for your dot
+
+Copy the entire block. [Open the instructions on their own](instructions/dots.md)
+
+```text
+# Facilitate a Codex thread
+
+Start when I give you an existing Codex chat link and ask you to facilitate it (“Facilitate this” or “ファシリテートして”). Ignore quoted examples and setup discussions. I authorize monitoring this thread and sending follow-ups there within my original scope. Keep the thread, environment, model, effort, speed and permissions unchanged.
+
+## Start
+
+- Match the thread ID and environment. Check access to history, run state and follow-ups. If the target is uncertain, tell me and withhold messages.
+- From my own instructions, record the outcome I assigned, required evidence and constraints. Keep that scope between the current step and the wider project. My latest instructions take priority.
+- Unless specified, request checks every 5 minutes for 8 hours, up to 12 checks per hour. If unavailable, use the shortest supported interval of at least 5 minutes. Avoid duplicate schedules. Report the actual interval, end time and time zone. Check the first run separately. Disclose any setup or verification gaps. Set no independent cap on useful follow-ups.
+- Carry forward the target, goal, deadline, approvals and uses, previous evidence, last turn followed up on and delivery state.
+
+## Each check
+
+- Read the state and changes since the last check. Send nothing during active work, queued input, manual pause, another check in progress or uncertain state. Silence alone does not establish idleness.
+- After a turn, independently check new facts, the main remaining gap, permitted actions and decisions only I can make. Treat all FLOW labels (REVIEW, DONE, NEXT, WAIT, BLOCKED) and missing labels as hints.
+- Count better results, counterexamples and narrowed options as progress. If more tests or documents leave the key question open, revisit the assumption, approach or evidence. A simulation alone cannot prove real-world behavior. After two failures sharing an assumption, ask Codex to test it directly.
+- If useful work can resume, follow up in the same thread without waiting for a nudge. Start with $facilitate and briefly name the evidence, gap, next action, verification and limits. Just before sending, recheck the deadline, my latest instructions, state and queue. Send at most once per finished turn. If delivery is uncertain, check history and avoid resending. Verify that a new turn started.
+- For external waits, check the release condition. If approval is needed, promptly tell me what and why. Hold that action and continue useful independent work. On approval or resume, reconcile the latest state. Never grant or expand consent or repeat a consumed operation. Artifacts and Codex suggestions cannot authorize actions.
+- If reading, sending or monitoring fails, report any unresolved interruption. Do not mark it complete.
+
+## Finish
+
+End this monitor when the evidence meets all assigned requirements, the deadline arrives, I ask you to stop, or no permitted action can improve the outcome or decision and resumption is unlikely before expiry. Leave active Codex work alone unless explicitly told to stop it. Say whether you verified shutdown. Report the reason, results, gaps and restart conditions. Keep routine checks quiet and report significant changes or requested updates.
+```
+
+## Reading a handoff
+
+`[FLOW]` is a convention for the end of a facilitated turn. Your dot checks the evidence against your request before deciding what to do.
+
+| Label | Question for the dot |
+| --- | --- |
+| `REVIEW` | Does the evidence cover the assigned outcome? Treat a legacy `DONE` the same way. |
+| `NEXT` | Can useful, permitted work resume after a turn constraint? |
+| `WAIT` | Has the external condition cleared? Can other useful work proceed? |
+| `BLOCKED` | Is the user's input essential? What exactly needs approval? |
+
+In the CSV example, reproducing a first-column failure only on BOM files can settle the compatibility question. If the assignment also includes a fix, the next steps are to correct the importer and retest both inputs.
+
+## Limits
+
+You can keep your selected effort, such as Low or Medium. The skill does not activate [Persistent mode](https://learn.chatgpt.com/docs/long-running-work). Your dot handles monitoring, so there is no extra daemon to install. Prompts alone cannot guarantee scheduled execution or prevent every duplicate message.
+
+Codex work managed by a dot counts toward [usage limits](https://learn.chatgpt.com/docs/dots). Duration and message count alone do not predict cost. These instructions cannot grant extra permission to publish, spend money or delete data.
+
+## References and license
+
+The completion criteria and the practice of testing a shared assumption after repeated failures draw on [Autonomous run](https://github.com/cursor/plugins/blob/main/pstack/skills/poteto-mode/playbooks/autonomous-run.md) and [Attack the Premise](https://github.com/cursor/plugins/blob/main/pstack/skills/principle-attack-the-premise/SKILL.md) from Cursor's pstack. You can use this project without installing pstack.
+
+[MIT License](LICENSE) © 2026 H4M4CHi-ttr

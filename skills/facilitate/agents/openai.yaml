@@ -1,0 +1,4 @@
+interface:
+  display_name: "Facilitate"
+  short_description: "Follow a task through and report evidence for the next step"
+  default_prompt: "Use $facilitate to continue the current assignment, verify the outcome and leave a short handoff."
