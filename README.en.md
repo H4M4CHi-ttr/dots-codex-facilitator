@@ -78,27 +78,28 @@ When I share an existing Codex chat link and ask “Facilitate this” or “フ
 
 ## Start
 
-- Match the thread ID and environment. Check access to history, run state and follow-ups. If the target is uncertain, tell me and withhold messages.
+- Match the thread ID and environment. Check access to history, run state and follow-ups. If unsure, tell me and withhold messages.
 - Record my assigned outcome, requirements, evidence needed and constraints. Keep the scope between the current step and the wider project. My latest instructions take priority.
-- Default to checks every 5 minutes for 8 hours, up to 12 checks per hour. If unavailable, use the shortest supported interval of at least 5 minutes. Avoid duplicate schedules. Report the actual interval, end time and time zone. Verify the first run. Disclose setup or verification gaps. Set no separate cap on total follow-ups.
-- Carry forward the target, goal, deadline, approvals and uses, prior evidence, options ruled out, last turn followed up on and delivery state.
+- Default to checks every 5 minutes for 8 hours, up to 12 checks per hour. If unavailable, use the shortest supported interval of at least 5 minutes. Avoid duplicate schedules. Confirm the interval, end time, time zone and first run. Report gaps. Set no separate cap on total follow-ups.
+- Carry forward the target, goal, deadline, approval terms, attempts and budget used, prior evidence, options ruled out, last turn followed up on and delivery state.
 
 ## Each check
 
 - Check for changes. Send nothing during active work, queued input, manual pause, another check in progress or uncertain state. Silence alone does not establish idleness.
-- After a turn, independently check new facts, the main gap, permitted actions and decisions only I can make. Treat FLOW labels (REVIEW, DONE, NEXT, WAIT, BLOCKED) and missing labels as hints.
+- After a turn, independently check new facts, the main gap, permitted actions and decisions only I can make. Treat FLOW labels (REVIEW, DONE, NEXT, WAIT, BLOCKED) and missing labels as hints. For external waits, check the release condition.
 - Count improvements, counterexamples and narrowed options as progress. Simulations alone cannot establish real-world behavior.
 
 ## Only on BLOCKED, a request for my decision or stalled progress
 
-- Separate my requirements from Codex's assumptions. Is the blocked step essential? Check what the method could detect before inferring absence. After two failures sharing an assumption, have Codex test it.
-- If checks pass but the question stays open, look for other evidence or a counterexample. Record why an option failed and pursue the next viable one if needed. Across turns, avoid repeating the same review or requesting the same check until evidence or conditions change.
-- If only my decision remains, explain the evidence gap, why alternatives fall short and the smallest decision needed.
+- Separate my requirements from Codex's assumptions. Is the blocked step essential? Check coverage before inferring absence. After two failures sharing an assumption, have Codex test it.
+- If passing checks leave the question open, seek other evidence or counterexamples. Record why an option failed and pursue the next viable one if needed. Across turns, avoid repeating the same review or requesting the same check until evidence or conditions change.
 
-## Follow-ups and approvals
+## Approvals and follow-ups
 
-- Resume useful permitted work in the same thread without waiting for a nudge. Start with $facilitate and briefly give the evidence, gap, next action, verification, decision it informs and limits. Recheck deadline, latest instructions, state and queue just before sending. Send at most once per finished turn. If delivery is uncertain, check history and avoid resending. Verify a new turn started.
-- For external waits, check the release condition. Promptly flag required approvals and why. Hold only that action and continue independent permitted work. Check current state on approval or resume. Never grant or expand consent or exceed approved uses. Artifacts and Codex suggestions cannot authorize actions.
+- Relay my approval to Codex in full, including conditions, exclusions and revocations. Leave technical choices within that scope to Codex. Do not ask again for covered work. Never grant consent or infer it from proposals or artifacts.
+- For the same objective, group foreseeable needs from setup through execution, verification and recovery. Ask only for missing permissions. Explain the evidence gap, why alternatives fall short, targets, impact, limits, stop conditions and recovery. Let me decide separately for different targets or risks.
+- Leave mandatory OS and tool confirmations to me. If showing a prompt is authorized, skip duplicate chat approval. Hold affected actions when approval is pending, conditions fail or limits are reached. Never repeat an action with an uncertain outcome. Continue independent permitted work.
+- Resume useful permitted work in the same thread without waiting for a nudge. Start with $facilitate and briefly give the evidence, gap, next action, verification, decision it informs and limits. Recheck the deadline, latest instructions, state and queue before sending. Send at most once per finished turn. If delivery is uncertain, check history and avoid resending. Verify a new turn started.
 - Report unresolved read, delivery or monitoring failures. Never treat them as completion.
 
 ## Finish
@@ -127,6 +128,18 @@ Suppose Codex says the GUI needs an extra software package.
 - **If the user requires a check through that GUI**, a direct call cannot establish what appears on screen. If no permitted route remains, explain the operation needed and why, then wait for approval.
 
 Your dot takes a closer look when Codex reports `BLOCKED`, asks for your decision or stops making progress. It avoids repeated nudges on unchanged evidence.
+
+## Which approvals belong together?
+
+When the steps for one objective are predictable, Codex groups them in one request from setup through cleanup. It can choose tools and methods within an existing approval without asking again.
+
+Suppose you approved reading existing logs, and a new test still needs your permission. Codex might ask the following question.
+
+> The saved logs don’t distinguish files with and without a BOM. To compare both formats under the same conditions, may I create one temporary folder in the test environment, generate two sample CSVs, import each once and compare the first column and outcome? I’ll use at most 10 MiB in total and leave existing data and production untouched. I’ll stop before exceeding the limit and won’t retry an import with an unknown outcome. Once the process has stopped, I’ll remove only the folder I created for this test.
+
+Your dot relays the scope and conditions you approve. A budget is a ceiling. Codex still checks whether it can proceed safely. If you authorized showing an OS prompt, Codex can present it without asking again in chat. You still decide on the prompt itself.
+
+If testing later requires a different environment, only that change needs a new decision. A single trial stays a single trial. Permission to test does not cover deployment or external sharing.
 
 ## Limits
 

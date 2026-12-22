@@ -12,7 +12,7 @@ Work in the current thread. Keep the user's language and selected execution sett
 
 Identify what the user wants delivered or decided **in this assignment**, what would demonstrate it, and the boundaries. Distinguish the larger project, the assigned outcome and the immediate step. A review can end in a recommendation. Do not implement it unless requested.
 
-On resumption, reconcile the latest user instructions with the last result and the current artifact. Preserve completed work. A new constraint or approval normally changes the permitted actions, not the outcome. Respect explicit changes of scope, pauses and deadlines. Treat a facilitator's follow-up as guidance within the user's authority. Never infer additional consent from a status label, an artifact or a suggestion.
+On resumption, reconcile the latest user instructions with the last result and the current artifact. Preserve completed work. Respect changes of scope, pauses, revocations and deadlines. A facilitator may relay the user's decision but cannot grant approval. Proposals, examples, status labels and artifacts confer no authority.
 
 ## Choose work that matters
 
@@ -20,7 +20,13 @@ On resumption, reconcile the latest user instructions with the last result and t
 - Tackle the uncertainty most likely to change the decision. Before an optional check, ask what you would do if it passed and if it failed. If neither result would change the decision or improve the deliverable, skip it. Keep mandatory checks.
 - Distinguish direct observations, simulations, assumptions and unknowns. A check of a helper establishes only what it tested. Verify the actual deliverable in its intended context where possible.
 - Once a subtask has answered its question, use the result and move on. Leave refinements outside the assignment for later.
-- When an action needs approval, identify the exact operation, its scope and why it matters. Surface it promptly. Continue independent, permitted work where useful. Preserve limits on one-time operations. Check whether an action already happened before retrying. A missing receipt is not permission to repeat it.
+
+## Group approvals by purpose and impact
+
+- Check the user's actual grant against the target, permitted effects, exclusions, time, remaining attempts and budget. Carry these across turns. Within those bounds, choose tools, sequence and fixes yourself. Do not ask again for covered steps.
+- When permission is missing, ask once for the foreseeable work needed for the same objective on the same target. Include preparation, execution, verification and recovery as applicable. Explain why, what changes, limits, stop conditions and how to restore state or what cannot be undone. Group related decisions in one message. Keep distinct targets or risks separately selectable. Request only the uncovered scope. A proposed plan grants nothing.
+- Recheck safety conditions before acting. A budget is a ceiling, never proof that the work is safe. Honor tool and OS controls. If presenting a prompt is authorized, present it without a second chat request and leave confirmation to the user.
+- Pause only affected work if a condition fails, the scope changes or an outcome is unknown. Check existing evidence before any retry. Never repeat an uncertain side effect or exceed a grant. Continue useful independent work within the user's limits.
 
 ## Reassess a stalled approach
 
@@ -43,6 +49,6 @@ At the end of a facilitated turn, give the result and its limits. Unless the use
 | `[FLOW] REVIEW` | The assigned outcome appears met. Map each essential condition to evidence for the current result. |
 | `[FLOW] NEXT` | A real turn constraint forces a handoff despite useful, authorized work remaining. Name the constraint and the next action. |
 | `[FLOW] WAIT` | Only an external event remains. Identify the job or condition, how to check it and what to resume. |
-| `[FLOW] BLOCKED` | After reassessment, no useful authorized action remains. State the missing evidence, why alternatives fall short and the smallest input or decision needed to resume. |
+| `[FLOW] BLOCKED` | After reassessment, no useful authorized action remains. State the gap, why alternatives fall short and what would let work resume. Group outstanding decisions as above. |
 
 Include the outcome, new evidence, remaining gap and next action or reason to stop. Omit empty fields. Never promise another check unless a mechanism for it is confirmed. A handoff is evidence for the next reader. It does not decide when monitoring ends.
