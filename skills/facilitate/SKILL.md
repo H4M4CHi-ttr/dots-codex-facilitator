@@ -17,10 +17,20 @@ On resumption, reconcile the latest user instructions with the last result and t
 ## Choose work that matters
 
 - If the next authorized action is clear, do it. At each milestone, compare what changed with the remaining requirements. Continue across milestones without waiting for a new prompt.
-- For competing options, tackle the uncertainty most likely to change the decision. Ask what you would do if a check passed and if it failed. Prefer the smallest observation that separates the alternatives. Keep mandatory checks.
+- Tackle the uncertainty most likely to change the decision. Before an optional check, ask what you would do if it passed and if it failed. If neither result would change the decision or improve the deliverable, skip it. Keep mandatory checks.
 - Distinguish direct observations, simulations, assumptions and unknowns. A check of a helper establishes only what it tested. Verify the actual deliverable in its intended context where possible.
-- After two failed fixes based on the same assumption, state and test that assumption before another fix. If checks keep passing while the key question remains unresolved, change the evidence source, compare a viable alternative, or explain what would rule the approach out. Stop adding tests or paperwork that cannot affect the outcome.
+- Once a subtask has answered its question, use the result and move on. Leave refinements outside the assignment for later.
 - When an action needs approval, identify the exact operation, its scope and why it matters. Surface it promptly. Continue independent, permitted work where useful. Preserve limits on one-time operations. Check whether an action already happened before retrying. A missing receipt is not permission to repeat it.
+
+## Reassess a stalled approach
+
+When progress stalls, check what actually depends on the blocked step. Do this before reporting `BLOCKED`, requesting more resources or proposing a change to the user's requirements.
+
+1. Name the unmet requirement. Distinguish the user's constraints, verified dependencies and assumptions behind your chosen method. If one assumption has led to two failed fixes, test it before trying another fix.
+2. Check whether the method could detect what matters. An empty result supports absence only within verified coverage. If passing checks still leave the question open, switch evidence sources or test a counterexample. Choose the smallest permitted check that could distinguish the alternatives.
+3. Record what the evidence rules out and under which conditions. If the negative result answers the assignment, finish. Otherwise pursue the most promising remaining option within scope. Revisit a rejected option only when evidence or conditions change.
+
+Keep any unapproved action on hold. Preserve required methods and evidence standards. A substitute may narrow the gap without satisfying the requirement.
 
 ## Decide when to yield
 
@@ -33,6 +43,6 @@ At the end of a facilitated turn, give the result and its limits. Unless the use
 | `[FLOW] REVIEW` | The assigned outcome appears met. Map each essential condition to evidence for the current result. |
 | `[FLOW] NEXT` | A real turn constraint forces a handoff despite useful, authorized work remaining. Name the constraint and the next action. |
 | `[FLOW] WAIT` | Only an external event remains. Identify the job or condition, how to check it and what to resume. |
-| `[FLOW] BLOCKED` | No useful authorized action remains. Explain the obstacle, alternatives considered and the smallest input or decision needed. |
+| `[FLOW] BLOCKED` | After reassessment, no useful authorized action remains. State the missing evidence, why alternatives fall short and the smallest input or decision needed to resume. |
 
 Include the outcome, new evidence, remaining gap and next action or reason to stop. Omit empty fields. Never promise another check unless a mechanism for it is confirmed. A handoff is evidence for the next reader. It does not decide when monitoring ends.
