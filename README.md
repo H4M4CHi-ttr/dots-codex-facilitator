@@ -30,7 +30,7 @@ Codexで `$facilitate` を選べるか確認します。表示されないとき
 
 ### 2. dotに指示を登録する
 
-下の[カスタム指示](#dots-instructions)をコピーし、dotの設定に追加します。モバイルでは「カスタマイズ → 動作（Behavior）」から自分のdotを選びます。編集欄がない場合は、dotとの会話で「以下を今後のカスタム指示として保存して」と伝え、保存内容を確認します。
+[下の指示文](#dots-instructions)をコピーし、[dots のカスタム指示](https://chatgpt.com/settings/personalization?rules=custom&instructions=dot)に追加します。モバイルでは「カスタマイズ → 動作（Behavior）」から自分のdotを選びます。編集欄がない場合は、dotとの会話で「以下を今後のカスタム指示として保存して」と伝え、保存内容を確認します。
 
 ここでは、[dotに接続したPC](https://learn.chatgpt.com/docs/dots/computers-and-apps)上の既存のローカルCodexチャットを使います。PCをオンラインに保ち、ChatGPTアプリを起動しておきます。スキルだけでも使えます。その場合、ターン終了後の自動再開はありません。
 

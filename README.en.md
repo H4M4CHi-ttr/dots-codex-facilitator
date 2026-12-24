@@ -30,7 +30,7 @@ Check that you can select `$facilitate`. Restart Codex if the skill doesn't appe
 
 ### 2. Configure your dot
 
-Copy the [instructions below](#dots-instructions) into your dot's custom instructions. On mobile, look under Customize → Behavior and choose your dot. If there is no editor, ask your dot to save the block as ongoing instructions and verify what it saved.
+Copy the [instructions below](#dots-instructions) into [your dot's custom instructions](https://chatgpt.com/settings/personalization?rules=custom&instructions=dot). On mobile, look under Customize → Behavior and choose your dot. If there is no editor, ask your dot to save the block as ongoing instructions and verify what it saved.
 
 This example uses an existing local Codex chat on a [computer connected to your dot](https://learn.chatgpt.com/docs/dots/computers-and-apps). Keep the computer online with the ChatGPT app open. You can also use the skill alone. It cannot restart an idle thread by itself.
 
