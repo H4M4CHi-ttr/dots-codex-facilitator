@@ -1,3 +1,5 @@
+![Dots × Codex の Pseudo-Persistent — GPT-6.3 Astra の推論強度は Low / Medium のまま](assets/social-preview.png)
+
 # Dots × Codex Facilitator
 
 日本語 · [English](README.en.md)

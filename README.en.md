@@ -1,3 +1,5 @@
+![Dots × Codex — Pseudo-Persistent with GPT-6.3 Astra at Low or Medium reasoning effort](assets/social-preview.png)
+
 # Dots × Codex Facilitator
 
 [日本語](README.md) · English
