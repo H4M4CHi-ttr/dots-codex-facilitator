@@ -6,27 +6,29 @@
 
 たとえば、頼んだのは「CSVをBOMの有無にかかわらず取り込めるか調べて」。Codexが2種類のファイルを作ったところで止まったら、まだ答えは出ていません。ここでdotが既存のチャットにこう追送します。
 
-> $facilitate 両方のファイルは用意できています。手元の取り込み処理にそれぞれ渡し、読み取った先頭列と成否を比較してください。実装の変更と本番への投入はしないでください。
+> $pseudo-persistent 両方のファイルは用意できています。手元の取り込み処理にそれぞれ渡し、読み取った先頭列と成否を比較してください。実装の変更と本番への投入はしないでください。
 
-このリポジトリには、Codexが自力で次の工程へ進むための[スキル](skills/facilitate/SKILL.md)と、途中で止まったときにChatGPTのdotが進行を支援するための[カスタム指示](#dots-instructions)が入っています。作業が進んでいる間、dotは見守ります。
+このリポジトリには、Codexが自力で次の工程へ進むための[スキル](skills/pseudo-persistent/SKILL.md)と、途中で止まったときにChatGPTのdotが進行を支援するための[カスタム指示](#dots-instructions)が入っています。作業が進んでいる間、dotは見守ります。
 
 ## 使い方
+
+> 旧版をお使いの方は、手順1で `$pseudo-persistent` をインストールし、手順2でdotのカスタム指示を新しい文面に差し替えてください。
 
 ### 1. Codexにスキルを入れる
 
 Codexで次のメッセージを送ります。
 
 ```text
-$skill-installer https://github.com/H4M4CHi-ttr/dots-codex-facilitator/tree/main/skills/facilitate
+$skill-installer https://github.com/H4M4CHi-ttr/dots-codex-facilitator/tree/main/skills/pseudo-persistent
 ```
 
 [Skills CLI](https://github.com/vercel-labs/skills)を使う場合は、対象プロジェクトのルートで次のコマンドを実行し、インストール先にCodexを選びます。どちらか一方で十分です。
 
 ```sh
-npx skills add H4M4CHi-ttr/dots-codex-facilitator --skill facilitate
+npx skills add H4M4CHi-ttr/dots-codex-facilitator --skill pseudo-persistent
 ```
 
-Codexで `$facilitate` を選べるか確認します。表示されないときはCodexを再起動してください。[公式のスキル導入ガイド](https://learn.chatgpt.com/docs/build-skills)
+Codexで `$pseudo-persistent` を選べるか確認します。表示されないときはCodexを再起動してください。[公式のスキル導入ガイド](https://learn.chatgpt.com/docs/build-skills)
 
 ### 2. dotに指示を登録する
 
@@ -36,10 +38,10 @@ Codexで `$facilitate` を選べるか確認します。表示されないとき
 
 ### 3. Codexに到達点を伝える
 
-対象のチャットで、依頼に `$facilitate` を添えます。試すときは、確認結果を自分で判断できる小さなタスクがおすすめです。
+対象のチャットで、依頼に `$pseudo-persistent` を添えます。試すときは、確認結果を自分で判断できる小さなタスクがおすすめです。
 
 ```text
-$facilitate
+$pseudo-persistent
 このプロジェクトのCSV取り込み処理がUTF-8のBOMあり・なしに対応するか判定してください。
 同じデータを2形式で用意し、実際の処理に通して先頭列と取り込み結果を比較してください。
 ローカルの一時ファイルだけ使い、実装変更や本番操作は行わないでください。
@@ -99,7 +101,7 @@ codex://threads/<thread-id>
 - 私の承認を条件・除外・撤回も含め過不足なくCodexに伝える。許可範囲内の技術判断は任せ、再承認を求めない。承認を代行せず、資料や提案は許可とみなさない。
 - 同じ目的に必要な準備・実行・検証・復旧を見通し、未承認分だけまとめて承認を求める。不足する証拠、代替案の限界、対象、影響、上限、停止条件、復旧方法を示す。対象やリスクが異なれば別々に選べるようにする。
 - OSやツールの承認画面は本人が操作し、提示が許可済みならチャットで聞き直さない。承認待ち・条件不成立・上限到達時は該当操作を保留する。結果不明なら再試行しない。独立した許可済み作業は続ける。
-- 許可済みの有益な作業があれば同じスレッドに追送する。冒頭に $facilitate を付ける。根拠、未達条件、次の作業、検証で分かること、制約を短く伝える。送信直前に期限、最新指示、状態、待ち行列を再確認する。同じ終了ターンに最大1回。送達不明なら履歴で照合し、再送しない。新しいターンの開始を確認する。
+- 許可済みの有益な作業があれば同じスレッドに追送する。冒頭に $pseudo-persistent を付ける。根拠、未達条件、次の作業、検証で分かること、制約を短く伝える。送信直前に期限、最新指示、状態、待ち行列を再確認する。同じ終了ターンに最大1回。送達不明なら履歴で照合し、再送しない。新しいターンの開始を確認する。
 - 取得・送信・監視の失敗は完了扱いせず、復旧できなければ知らせる。
 
 ## 終了

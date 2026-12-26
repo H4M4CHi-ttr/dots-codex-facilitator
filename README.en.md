@@ -6,27 +6,29 @@
 
 You asked whether your importer supports CSV files with and without a UTF-8 BOM. Codex generated both fixtures and stopped. Your dot checks the original request and follows up in the same thread.
 
-> $facilitate Both files are ready. Run each through the local importer and compare the first column and the import result. Leave the implementation and production data untouched.
+> $pseudo-persistent Both files are ready. Run each through the local importer and compare the first column and the import result. Leave the implementation and production data untouched.
 
-This repository pairs a [Codex skill](skills/facilitate/SKILL.md) that works through milestones with [custom instructions](#dots-instructions) for a ChatGPT dot that can follow up when the work stops early. While Codex is working, the dot stays quiet.
+This repository pairs a [Codex skill](skills/pseudo-persistent/SKILL.md) that works through milestones with [custom instructions](#dots-instructions) for a ChatGPT dot that can follow up when the work stops early. While Codex is working, the dot stays quiet.
 
 ## Quick start
+
+> Upgrading from an earlier version? Install `$pseudo-persistent` in step 1 and replace your dot’s existing instructions with the updated text in step 2.
 
 ### 1. Install the skill
 
 Send this in Codex.
 
 ```text
-$skill-installer https://github.com/H4M4CHi-ttr/dots-codex-facilitator/tree/main/skills/facilitate
+$skill-installer https://github.com/H4M4CHi-ttr/dots-codex-facilitator/tree/main/skills/pseudo-persistent
 ```
 
 Alternatively, run the following [Skills CLI](https://github.com/vercel-labs/skills) command at your project root and select Codex as the target. Use just one installation method.
 
 ```sh
-npx skills add H4M4CHi-ttr/dots-codex-facilitator --skill facilitate
+npx skills add H4M4CHi-ttr/dots-codex-facilitator --skill pseudo-persistent
 ```
 
-Check that you can select `$facilitate`. Restart Codex if the skill doesn't appear. [Official skills guide](https://learn.chatgpt.com/docs/build-skills)
+Check that you can select `$pseudo-persistent`. Restart Codex if the skill doesn't appear. [Official skills guide](https://learn.chatgpt.com/docs/build-skills)
 
 ### 2. Configure your dot
 
@@ -39,7 +41,7 @@ This example uses an existing local Codex chat on a [computer connected to your 
 Start with something small you can verify. In a project with a CSV importer, try this.
 
 ```text
-$facilitate
+$pseudo-persistent
 Determine whether this project's CSV importer accepts UTF-8 with and without a BOM.
 Use identical data in both formats. Run the actual importer and compare the first column and the import results.
 Use local temporary files only. Do not modify the implementation or touch production.
@@ -99,7 +101,7 @@ When I share an existing Codex chat link and ask “Facilitate this” or “フ
 - Relay my approval to Codex in full, including conditions, exclusions and revocations. Leave technical choices within that scope to Codex. Do not ask again for covered work. Never grant consent or infer it from proposals or artifacts.
 - For the same objective, group foreseeable needs from setup through execution, verification and recovery. Ask only for missing permissions. Explain the evidence gap, why alternatives fall short, targets, impact, limits, stop conditions and recovery. Let me decide separately for different targets or risks.
 - Leave mandatory OS and tool confirmations to me. If showing a prompt is authorized, skip duplicate chat approval. Hold affected actions when approval is pending, conditions fail or limits are reached. Never repeat an action with an uncertain outcome. Continue independent permitted work.
-- Resume useful permitted work in the same thread without waiting for a nudge. Start with $facilitate and briefly give the evidence, gap, next action, verification, decision it informs and limits. Recheck the deadline, latest instructions, state and queue before sending. Send at most once per finished turn. If delivery is uncertain, check history and avoid resending. Verify a new turn started.
+- Resume useful permitted work in the same thread without waiting for a nudge. Start with $pseudo-persistent and briefly give the evidence, gap, next action, verification, decision it informs and limits. Recheck the deadline, latest instructions, state and queue before sending. Send at most once per finished turn. If delivery is uncertain, check history and avoid resending. Verify a new turn started.
 - Report unresolved read, delivery or monitoring failures. Never treat them as completion.
 
 ## Finish

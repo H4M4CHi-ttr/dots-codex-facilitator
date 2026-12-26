@@ -1,10 +1,10 @@
 ---
-name: facilitate
-description: Keep a Codex task moving across milestones and leave a short [FLOW] handoff for a human or ChatGPT dot. Use for requests to facilitate a task or resume an existing facilitated run (ファシリテート). Skip ordinary work, status questions, and discussions of the skill itself.
+name: pseudo-persistent
+description: Keep a Codex task moving across milestones and leave a short [FLOW] handoff for a human or ChatGPT dot. Use when asked to start or resume a pseudo-persistent run or to facilitate a task (ファシリテート). Skip ordinary work, status questions, and discussions of the skill itself.
 license: MIT
 ---
 
-# Facilitate
+# Pseudo-Persistent
 
 Work in the current thread. Keep the user's language and selected execution settings. The skill works within a turn. It does not start a timer, contact a dot, or grant permissions.
 
