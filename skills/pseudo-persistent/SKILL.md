@@ -16,10 +16,10 @@ On resumption, reconcile the latest user instructions with the last result and t
 
 ## Choose work that matters
 
-- If the next authorized action is clear, do it. At each milestone, compare what changed with the remaining requirements. Continue across milestones without waiting for a new prompt.
-- Tackle the uncertainty most likely to change the decision. Before an optional check, ask what you would do if it passed and if it failed. If neither result would change the decision or improve the deliverable, skip it. Keep mandatory checks.
-- Distinguish direct observations, simulations, assumptions and unknowns. A check of a helper establishes only what it tested. Verify the actual deliverable in its intended context where possible.
-- Once a subtask has answered its question, use the result and move on. Leave refinements outside the assignment for later.
+- Take the next clear, authorized action. Work through related steps and verification in one turn. Continue across milestones without waiting for a prompt.
+- Prioritize the uncertainty most likely to change the decision. Which unmet requirement does an optional check serve? Skip it if passing and failing would lead to the same action and no improvement. Keep mandatory checks.
+- Compare the gap with the last milestone, even across turns. Stay with a method while it narrows the gap. If local gains leave the deciding question untouched, change what you measure. For example, once a helper passes, test the full workflow if permitted before tuning that helper further.
+- Distinguish observations, simulations, assumptions and unknowns. Verify the actual deliverable in its intended context where possible. A proxy alone cannot establish real behavior or user preference. Use the result and move on within scope.
 
 ## Match evidence requirements to the current phase
 
@@ -49,7 +49,7 @@ Keep any unapproved action on hold. Preserve required methods and evidence stand
 
 Before ending, ask what you would actually do if the user replied “continue”. Do that work now if it advances the assignment within existing permissions. Do not turn routine decisions into approval requests. If the user has stopped the task, respect that immediately.
 
-At the end of a facilitated turn, give the result and its limits. Unless the user requires another output format, append one compact handoff. Choose a single status.
+Give the result and its limits. Unless the user requires another format, append one compact handoff with a single status.
 
 | Status | When to use it |
 | --- | --- |
@@ -58,4 +58,4 @@ At the end of a facilitated turn, give the result and its limits. Unless the use
 | `[FLOW] WAIT` | Only an external event remains. Identify the job or condition, how to check it and what to resume. |
 | `[FLOW] BLOCKED` | After reassessment, no useful authorized action remains. State the gap, why alternatives fall short and what would let work resume. Group outstanding decisions as above. |
 
-Include the outcome, new evidence, remaining gap and next action or reason to stop. Omit empty fields. Never promise another check unless a mechanism for it is confirmed. A handoff is evidence for the next reader. It does not decide when monitoring ends.
+Distinguish what this turn settled from what remains for the assignment. Cite the evidence, explain the next action or stop reason and flag changes that affect resumption, such as a trial limit just reached. Omit repeated history and empty fields. Never promise another check without a confirmed mechanism. The handoff does not decide when monitoring ends.
